@@ -8,6 +8,7 @@
 
 - **`admin_api.php`** — `ADMIN_PASSWORD_HASH` заменён плейсхолдером `$2y$12$REPLACE_WITH_YOUR_OWN_BCRYPT_HASH`. Реальный хэш заменён на новый и на проде.
 - **`script.js`, `admin.html`** — URL Google Apps Script backend (`WEB_APP_URL` / `GAS_URL`) заменён плейсхолдером `YOUR_SCRIPT_ID`.
+- **`backend-logic.gs`** — `TELEGRAM_TOKEN` и `TELEGRAM_CHAT_ID` заменены плейсхолдерами. Реальный токен бота заменён на новый.
 
 История git не содержит закоммиченных секретов — файлы были вычищены до первого коммита в этот репозиторий.
 
