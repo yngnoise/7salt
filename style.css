@@ -1,0 +1,960 @@
+/* Карточки преимуществ */
+.feature-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #eee;
+}
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+    border-color: transparent;
+}
+.icon-square {
+    width: 60px;
+    height: 60px;
+    background: rgba(13, 110, 253, 0.1); /* Полупрозрачный синий */
+    color: #0d6efd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+/* Секция контактов */
+.contact-wrapper {
+    border-radius: 20px;
+    overflow: hidden; /* Чтобы углы не обрезались фоном */
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+.contact-info-box {
+    background: linear-gradient(135deg, #064aae 0%, #051937 100%); /* Градиент */
+    color: white;
+    padding: 3rem;
+}
+.contact-form-box {
+    background: white;
+    padding: 3rem;
+}
+/* Ссылки внутри синего блока делаем белыми */
+.contact-info-box a {
+    color: rgba(255,255,255,0.9) !important;
+    text-decoration: none;
+    transition: opacity 0.2s;
+}
+.contact-info-box a:hover {
+    opacity: 0.7;
+}
+.contact-info-box i {
+    color: rgba(255,255,255,0.6) !important; /* Иконки чуть тусклее */
+}
+/* Акцентная цитата или блок текста */
+/* .text-border-accent {
+    border-left: 4px solid #0d6efd; /* Синяя линия слева */
+/*   padding-left: 1.5rem;
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+} */
+
+
+/* Красивый блок цитаты */
+.quote-box {
+    background-color: #f2f7ff; /* Очень светлый голубой фон */
+    border-left: 5px solid #0d6efd; /* Синяя линия теперь часть блока */
+    padding: 1.5rem;
+    border-radius: 0 10px 10px 0; /* Скругление справа */
+    margin: 2rem 0;
+    font-size: 1.05rem;
+    color: #2c3e50; /* Темно-синий текст, читается лучше серого */
+}
+
+/* Список с галочками */
+.check-list li {
+    margin-bottom: 0.8rem;
+    position: relative;
+    padding-left: 2rem;
+    color: #212529;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+.check-list li::before {
+    content: "\f00c";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    position: absolute;
+    left: 0;
+    top: 4px;
+    color: #0d6efd;
+    font-size: 1.2rem;
+}
+
+/* --- ВАРИАНТЫ ФАСОВКИ В КАРТОЧКЕ ТОВАРА --- */
+.variants-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #6c757d;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+.variants-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.variant-btn {
+    padding: 5px 14px;
+    border-radius: 20px;
+    border: 1.5px solid #dee2e6;
+    background: #f8f9fa;
+    color: #495057;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+}
+.variant-btn:hover {
+    border-color: #0d6efd;
+    color: #0d6efd;
+    background: #f0f4ff;
+}
+.variant-btn.active {
+    background: #0d6efd;
+    border-color: #0d6efd;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(13, 110, 253, 0.3);
+}
+
+/* --- ATMOSPHERIC HERO (Новый стиль) --- */
+.hero-atmospheric {
+    background: radial-gradient(circle at center, #1a4a7c 0%, #051937 100%);
+    min-height: 100vh; /* Почти весь экран */
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* Эффект контурного текста (как трафарет) */
+.text-outline {
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(255,255,255,0.8);
+    position: relative;
+}
+/* Небольшой глитч-эффект или свечение для слова СОЛЬ */
+.text-outline::after {
+    content: 'СОЛЬ';
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: rgba(255,255,255,0.1);
+    filter: blur(5px);
+    -webkit-text-stroke: 0;
+}
+
+/* --- КНОПКИ (Убираем скучный Bootstrap) --- */
+
+/* 1. Кнопка GLOW (Основная) */
+.btn-glow {
+    position: relative;
+    background: #fff;
+    color: #051937;
+    padding: 16px 40px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: none;
+    border-radius: 50px; /* Пилюля */
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+    overflow: hidden;
+}
+
+.btn-glow:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 40px rgba(255, 255, 255, 0.6);
+}
+
+/* Блик при наведении */
+.btn-glow::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
+    transition: 0.5s;
+}
+.btn-glow:hover::after {
+    left: 100%;
+}
+
+/* 2. Кнопка GLASS (Второстепенная) */
+.btn-glass {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px); /* Эффект матового стекла */
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #fff;
+    padding: 16px 35px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+}
+
+.btn-glass:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: #fff;
+    transform: translateY(-3px);
+}
+
+/* --- АНИМАЦИЯ ПАДАЮЩЕЙ СОЛИ (CSS Particles) --- */
+.salt-particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.salt-flake {
+    position: absolute;
+    top: -10px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.6;
+    animation: fall linear infinite;
+}
+
+/* Настраиваем разные частицы */
+.salt-flake:nth-child(1) { left: 10%; width: 5px; height: 5px; animation-duration: 5s; animation-delay: 0s; }
+.salt-flake:nth-child(2) { left: 20%; width: 3px; height: 3px; animation-duration: 7s; animation-delay: 1s; }
+.salt-flake:nth-child(3) { left: 30%; width: 6px; height: 6px; animation-duration: 4s; animation-delay: 2s; }
+.salt-flake:nth-child(4) { left: 50%; width: 4px; height: 4px; animation-duration: 6s; animation-delay: 0s; }
+.salt-flake:nth-child(5) { left: 65%; width: 5px; height: 5px; animation-duration: 5s; animation-delay: 3s; }
+.salt-flake:nth-child(6) { left: 80%; width: 3px; height: 3px; animation-duration: 8s; animation-delay: 1s; }
+.salt-flake:nth-child(7) { left: 90%; width: 4px; height: 4px; animation-duration: 6s; animation-delay: 2s; }
+.salt-flake:nth-child(8) { left: 15%; width: 2px; height: 2px; animation-duration: 9s; animation-delay: 4s; }
+
+@keyframes fall {
+    0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.8; }
+    100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
+
+/* Декоративные кристаллы на фоне (размытые) */
+.crystal-shape {
+    position: absolute;
+    background: linear-gradient(45deg, rgba(255,255,255,0.1), rgba(255,255,255,0));
+    border: 1px solid rgba(255,255,255,0.1);
+    z-index: 1;
+    pointer-events: none;
+}
+.shape-1 {
+    width: 300px;
+    height: 300px;
+    top: -50px;
+    right: -50px;
+    transform: rotate(45deg);
+    border-radius: 40px;
+}
+.shape-2 {
+    width: 200px;
+    height: 200px;
+    bottom: 50px;
+    left: -50px;
+    transform: rotate(30deg);
+    border-radius: 30px;
+    opacity: 0.5;
+}
+
+/* Кнопка (оставляем как было, она хороша) */
+.btn-hero {
+    background-color: #ffc107;
+    color: #000;
+    font-weight: 700;
+    padding: 12px 30px;
+    border: none;
+    transition: all 0.3s;
+}
+.btn-hero:hover {
+    background-color: #e0a800;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 193, 7, 0.4);
+}
+
+/* Полоска с цифрами */
+.hero-stats {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    margin-top: 60px;
+    padding: 20px 0;
+}
+.stat-item {
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+.stat-item:last-child {
+    border-right: none;
+}
+/* --- КАРТОЧКА ТОВАРА (REDESIGN) --- */
+.product-card {
+    border: none; /* Убираем рамку */
+    border-radius: 16px; /* Сильное скругление */
+    background: #fff;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05); /* Очень легкая тень */
+    transition: all 0.3s ease; /* Плавная анимация */
+    height: 100%;
+    overflow: hidden; /* Чтобы картинка не вылезала при зуме */
+}
+
+/* Эффект при наведении на всю карточку */
+.product-card:hover {
+    transform: translateY(-8px); /* Всплывает вверх */
+    box-shadow: 0 15px 30px rgba(0,0,0,0.12); /* Тень становится глубже */
+}
+
+/* Контейнер для картинки */
+.card-img-wrapper {
+    position: relative; /* Чтобы позиционировать бейдж */
+    height: 240px; /* Фиксированная высота */
+    background-color: #f8f9fa; /* Серый фон, чтобы белая соль была видна */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* Сама картинка */
+.card-img-wrapper img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    transition: transform 0.5s ease; /* Плавный зум */
+    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.1)); /* Тень от самого мешка соли */
+}
+
+/* Зум картинки при наведении на карточку */
+.product-card:hover .card-img-wrapper img {
+    transform: scale(1.08);
+}
+
+/* Стильный бейдж категории поверх фото */
+.category-badge-float {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: rgba(255, 255, 255, 0.95);
+    color: #0c2d63; /* Темно-синий текст */
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    z-index: 2;
+}
+
+/* Тело карточки */
+.product-body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    flex: 1 1 auto;
+}
+
+.price-tag {
+    font-size: 1.35rem;
+    color: #0c2d63; /* Бредовый синий */
+    font-weight: 800;
+}
+
+/* Кнопка "В корзину" */
+.btn-add-cart {
+    border-radius: 10px;
+    padding: 10px 0;
+    font-weight: 600;
+    transition: all 0.2s;
+    background-color: #f0f4ff; /* Очень светлый синий */
+    color: #0d6efd;
+    border: none;
+}
+.btn-add-cart:hover {
+    background-color: #0d6efd;
+    color: white;
+}
+.btn-add-cart:active {
+    transform: scale(0.95);
+}
+
+/* Технический заголовок с линией */
+.section-header-tech {
+    display: flex;
+    align-items: center;
+    margin-bottom: 3rem;
+    gap: 20px; /* Отступ между текстом и линией */
+}
+.section-header-tech h2 {
+    font-weight: 800;
+    color: #051937 !important;
+    margin: 0;
+    white-space: nowrap; /* Чтобы текст не прыгал */
+}
+.header-line {
+    height: 2px;
+    background-color: #dee2e6;
+    flex-grow: 1; /* Занимает все свободное место */
+    position: relative;
+}
+/* Декоративный квадратик на линии */
+.header-line::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: -2px;
+    width: 6px;
+    height: 6px;
+    background-color: #0d6efd;
+    border-radius: 50%;
+}
+
+/* --- Стили для карты --- */
+.map-container {
+    overflow: hidden;
+    border-radius: 8px; /* Скругленные углы */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1); /* Легкая тень */
+}
+
+/* Делаем карту чуть более строгой (ч/б стиль), при наведении цвет возвращается */
+.map-grayscale iframe {
+    
+    transition: filter 0.3s ease;
+    width: 100%;
+    height: 400px; /* Фиксированная высота */
+    border: 0;
+}
+
+.map-grayscale iframe:hover {
+    filter: grayscale(0%); /* При наведении — цветная */
+}
+
+/* --- Стили для футера --- */
+.footer-link {
+    text-decoration: none;
+    color: #adb5bd; /* Серый цвет Bootstrap */
+    transition: color 0.2s;
+}
+
+.footer-link:hover {
+    color: #fff; /* Белый при наведении */
+}
+
+/* --- ИСПРАВЛЕНИЕ ЗАГОЛОВКА КАТАЛОГА НА МОБИЛЬНЫХ --- */
+@media (max-width: 768px) {
+    .section-header-tech {
+        flex-wrap: wrap; /* Разрешаем элементам переноситься на новую строку */
+        gap: 10px; /* Уменьшаем отступы между элементами */
+    }
+
+    /* Скрываем серую линию на телефоне — она ломает верстку */
+    .header-line {
+        display: none; 
+    }
+
+    /* Делаем кнопку "Скачать прайс" широкой и удобной для пальца */
+    .section-header-tech .btn {
+        width: 100%;       /* Растягиваем на всю ширину */
+        margin-top: 10px;  /* Отступ сверху от заголовка */
+        justify-content: center; /* Центрируем иконку и текст внутри кнопки */
+    }
+
+    /* Разрешаем длинному заголовку переноситься, если он не влезает */
+    .section-header-tech h2 {
+        white-space: normal; /* Было nowrap, что запрещало перенос */
+        font-size: 1.5rem;   /* Чуть уменьшаем шрифт, чтобы выглядело аккуратно */
+    }
+}
+
+/* --- GLASS NAVBAR (Стеклянный хедер) --- */
+
+/* 1. Исходное состояние (Прозрачный, поверх героя) */
+.navbar-glass {
+    transition: all 0.4s ease;
+    background: transparent;
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+/* Ссылки всегда белые (и на прозрачном, и на темном фоне) */
+.navbar-glass .nav-link,
+.navbar-glass .navbar-brand {
+    color: #ffffff !important;
+    font-weight: 500;
+}
+
+/* Иконка телефона - теперь БЕЛАЯ (была желтая) */
+.navbar-glass .fa-phone {
+    color: #ffffff !important; 
+}
+
+/* Логотип всегда белый (инверсия) */
+.navbar-glass .navbar-brand {
+    filter: brightness(0) invert(1); 
+}
+
+/* 2. Состояние при скролле (ТЕМНО-СИНИЙ ФОН) */
+.navbar-scrolled {
+    background: #051937 !important; /* Цвет как у первого экрана */
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2); /* Тень */
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+}
+
+/* Кнопка "Заказ" в меню */
+.navbar-glass .btn-primary {
+    background-color: #ffffff !important; /* Белая кнопка */
+    color: #051937; /* Синий текст */
+    border: 1px solid #ffffff;
+    font-weight: 700;
+    transition: all 0.3s;
+}
+
+.navbar-glass .btn-primary:hover {
+    background-color: transparent; /* Становится прозрачной */
+    color: #ffffff; /* Текст белеет */
+}
+
+.contact-wrapper .btn-primary {
+    background: linear-gradient(135deg, #064aae 0%, #051937 100%);
+    border: none;
+}
+
+/* --- СТРЕЛКА ВНИЗ (SCROLL DOWN) --- */
+.scroll-down-btn {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%); /* Центрирование по горизонтали */
+    color: rgba(255, 255, 255, 0.6); /* Полупрозрачный белый */
+    font-size: 2rem;
+    z-index: 10; /* Чтобы была поверх частиц */
+    text-decoration: none;
+    transition: color 0.3s ease;
+    animation: bounce 2s infinite; /* Анимация прыжка */
+}
+
+.scroll-down-btn:hover {
+    color: #ffffff; /* При наведении становится ярко-белой */
+}
+
+/* Анимация подпрыгивания */
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateX(-50%) translateY(0);
+    }
+    40% {
+        transform: translateX(-50%) translateY(-10px);
+    }
+    60% {
+        transform: translateX(-50%) translateY(-5px);
+    }
+}
+
+/* Бейдж корзины (красный кружок) */
+#cart-count {
+    background-color: #ff4757 !important; /* Оставляем красным для внимания */
+}
+
+/* Гамбургер меню (три полоски на мобильном) */
+.navbar-toggler {
+    border-color: rgba(255,255,255,0.5) !important;
+}
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255, 255, 255, 1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+}
+
+
+/* --- КНОПКИ ГЛАВНОГО ЭКРАНА (БЕЗ ЖЕЛТОГО) --- */
+
+/* 1. Кнопка GLOW (Основная) - Белая */
+.btn-glow {
+    position: relative;
+    background: #ffffff;
+    color: #051937; /* Темно-синий текст */
+    padding: 16px 40px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.2); /* Белое свечение */
+    overflow: hidden;
+    text-decoration: none; /* Убираем подчеркивание если это ссылка */
+    display: inline-flex;
+    align-items: center;
+}
+
+.btn-glow:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+    color: #051937;
+}
+
+/* 2. Кнопка GLASS (Второстепенная) */
+.btn-glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.5); /* Более заметная рамка */
+    color: #fff;
+    padding: 16px 35px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.btn-glass:hover {
+    background: #ffffff;
+    color: #051937; /* При наведении становится белой с синим текстом */
+    transform: translateY(-3px);
+}
+
+/* Золотой градиент в тексте меняем на СВЕТЛО-ГОЛУБОЙ */
+.text-gradient-gold {
+    background: linear-gradient(to right, #4facfe, #00f2fe); /* Голубой неон */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* --- КОМПАКТНАЯ ФОРМА НА МОБИЛЬНЫХ --- */
+@media (max-width: 768px) {
+    /* Уменьшаем внутренние отступы с 3rem (48px) до 1.5rem (24px) */
+    .contact-info-box, 
+    .contact-form-box {
+        padding: 1.5rem !important; 
+    }
+
+    /* Убираем лишнюю тень и скругления, чтобы блок выглядел цельно */
+    .contact-wrapper {
+        border-radius: 12px; 
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05); /* Тень делаем мягче */
+    }
+
+    /* Чуть уменьшаем размер заголовка "Напишите нам" */
+    .contact-form-box h4 {
+        font-size: 1.25rem;
+        margin-bottom: 1rem !important;
+    }
+}
+
+/* --- ФИКС ХЕДЕРА ДЛЯ IPHONE / MOBILE --- */
+@media (max-width: 992px) {
+    .hero-atmospheric {
+        /* 1. Отключаем центрирование, чтобы текст не улетал вверх под хедер */
+        align-items: flex-start !important;
+        
+        /* 2. Делаем большой отступ сверху (под хедер + запас) */
+        padding-top: 140px !important; 
+        
+        /* 3. Фикс для Safari (чтобы высота не скакала из-за нижней панели браузера) */
+        min-height: 100svh !important; 
+    }
+
+    /* Чуть уменьшим гигантский заголовок на телефоне, чтобы он лучше влезал */
+    .hero-title {
+        font-size: 2.8rem !important; /* Было display-3 (~4.5rem) */
+        margin-bottom: 1.5rem !important;
+    }
+    
+    /* Подправим отступы в контейнере, чтобы было аккуратно */
+    .hero-atmospheric .container {
+        justify-content: flex-start !important;
+    }
+}
+
+/* ============================================================
+   ГЛОБАЛЬНЫЕ БАЗОВЫЕ ИСПРАВЛЕНИЯ
+   ============================================================ */
+
+html, body {
+    overflow-x: hidden;
+}
+
+/* Частицы 9 и 10 (в HTML 10 штук, в CSS было 8) */
+.salt-flake:nth-child(9)  { left: 45%; width: 3px; height: 3px; animation-duration: 7s;  animation-delay: 3.5s; }
+.salt-flake:nth-child(10) { left: 75%; width: 5px; height: 5px; animation-duration: 6s;  animation-delay: 1.5s; }
+
+/* Hero lead */
+.hero-lead { font-size: 1.25rem; line-height: 1.7; }
+
+/* Карточки — одинаковая высота строк через flex на описании */
+.product-card {
+    display: flex;
+    flex-direction: column;
+}
+.product-body {
+    flex: 1 1 auto;
+}
+/* Описание тянется, прижимая цену вниз */
+.product-body p.flex-grow-1 {
+    flex: 1 1 auto;
+}
+/* Пустой variants-block не схлопывается — выравнивает карточки без вариантов */
+.variants-block {
+    min-height: 58px; /* Высота строки с кнопками фасовки — выравнивает карточки */
+}
+/* Кнопка "В заказ" — не переносит текст */
+.btn-add-cart {
+    white-space: nowrap;
+}
+
+/* ============================================================
+   ДЕСКТОП >= 992px  →  3 колонки
+   ============================================================ */
+@media (min-width: 992px) {
+    #products-container > [class*="col-"] {
+        flex: 0 0 33.333%;
+        max-width: 33.333%;
+    }
+}
+
+/* Карточки: одинаковая высота в строке через выравнивание flex-колонок */
+#products-container {
+    align-items: stretch;
+}
+#products-container > [class*="col-"] {
+    display: flex;
+    flex-direction: column;
+}
+/* Карточка занимает всю высоту колонки */
+#products-container .product-card {
+    flex: 1 1 auto;
+}
+/* Цена всегда прибита к низу карточки */
+.product-body .d-flex.align-items-end.justify-content-between {
+    margin-top: auto !important;
+}
+
+/* ============================================================
+   ПЛАНШЕТ 768px – 991px  →  2 колонки
+   ============================================================ */
+@media (min-width: 768px) and (max-width: 991px) {
+    #products-container > [class*="col-"] {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+    .card-img-wrapper { height: 190px; }
+    .price-tag        { font-size: 1.15rem; }
+    .btn-add-cart     { padding: 8px 12px; font-size: 0.85rem; }
+}
+
+/* ============================================================
+   МОБИЛЬНЫЕ <= 767px  →  1 колонка
+   ============================================================ */
+@media (max-width: 767px) {
+
+    /* --- Каталог: 1 колонка --- */
+    #products-container > [class*="col-"] {
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+    }
+    .card-img-wrapper  { height: 200px; }
+    .price-tag         { font-size: 1.1rem; }
+    .btn-add-cart      { padding: 8px 14px; font-size: 0.85rem; }
+    .variant-btn       { padding: 4px 12px; font-size: 0.82rem; }
+
+    /* --- Hero --- */
+    .hero-atmospheric {
+        align-items: flex-start !important;
+        padding-top: 120px !important;
+        min-height: 100svh !important;
+        /* Убираем лишнее пустое место снизу */
+        padding-bottom: 60px !important;
+    }
+    .hero-atmospheric .container {
+        justify-content: flex-start !important;
+    }
+    .hero-title {
+        font-size: 2.2rem !important;
+        line-height: 1.2;
+    }
+    .hero-lead { font-size: 1rem; }
+
+    /* Кнопки hero на всю ширину */
+    .btn-glow, .btn-glass {
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* Статистика hero — убираем правую границу (она не нужна при переносе) */
+    .hero-atmospheric .border-end {
+        border-right: none !important;
+    }
+    .hero-atmospheric .col-auto.px-4 {
+        padding-left: 0.75rem !important;
+        padding-right: 0.75rem !important;
+    }
+    .hero-atmospheric .row.mt-5 {
+        margin-top: 2rem !important;
+    }
+
+    /* Декоративные кристаллы скрываем */
+    .crystal-shape { display: none; }
+
+    /* --- Секция каталога --- */
+    #product-wrapper {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    /* --- О компании --- */
+    .pe-lg-4 { padding-right: 0 !important; }
+    .feature-card { padding: 1.25rem !important; }
+
+    /* --- Контакты: на мобильном блоки стекаются вертикально --- */
+    .contact-wrapper {
+        border-radius: 16px;
+        overflow: visible; /* убираем clip — у каждого блока свои скругления */
+        gap: 12px;         /* отступ между синим блоком и формой */
+    }
+    .contact-info-box {
+        border-radius: 16px !important; /* все 4 угла — синий блок отдельная карточка */
+        padding: 1.5rem !important;
+    }
+    .contact-form-box {
+        border-radius: 16px !important; /* форма тоже отдельная карточка */
+        padding: 1.5rem 1rem !important;
+        background: #fff;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+    }
+    .contact-info-box h3     { font-size: 1.4rem; margin-bottom: 0.75rem !important; }
+    .contact-info-box p      { margin-bottom: 1rem !important; font-size: 0.9rem; }
+    .contact-info-box .vstack { gap: 1rem !important; }
+
+    /* --- Склад: карта меньше --- */
+    .map-grayscale iframe { height: 280px; }
+    #warehouse .col-lg-7  { margin-top: 0.5rem; }
+    .btn.btn-outline-dark { font-size: 0.9rem; }
+
+    /* --- Footer --- */
+    footer .col-md-3 { text-align: center !important; }
+
+    /* --- Корзина в модале — перенос на 2 строки --- */
+    .list-group-item                          { flex-wrap: wrap; gap: 8px; }
+    .list-group-item > .me-auto               { flex: 1 1 100%; }
+    .list-group-item > .d-flex.align-items-center {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    /* --- Заголовок каталога --- */
+    .section-header-tech       { flex-wrap: wrap; gap: 10px; }
+    .header-line               { display: none; }
+    .section-header-tech .btn  { width: 100%; margin-top: 10px; justify-content: center; }
+    .section-header-tech h2    { white-space: normal; font-size: 1.5rem; }
+}
+
+/* ============================================================
+   МОБИЛЬНОЕ МЕНЮ (открытое состояние) <= 991px
+   ============================================================ */
+@media (max-width: 991px) {
+    .navbar-collapse.show .nav-item.d-none.d-md-block {
+        display: block !important;
+    }
+    .navbar-collapse.show .nav-link {
+        color: #ffffff !important;
+        padding: 10px 0;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .navbar-collapse.show .btn-primary {
+        margin-top: 10px;
+        width: 100%;
+    }
+    .navbar-collapse.show .me-4 {
+        margin-right: 0 !important;
+    }
+
+    /* Контакты: скругление обёртки */
+    .contact-wrapper  { border-radius: 16px; }
+
+    /* Телефон в навбаре — прячем на узких экранах */
+    .navbar-glass .nav-item.me-4 > a.nav-link {
+        display: none;
+    }
+}
+
+/* Форма контактов на мобильных */
+@media (max-width: 768px) {
+    .contact-form-box label { display: none; }
+    .contact-form-box .row  { --bs-gutter-y: 10px; }
+    .contact-form-box input,
+    .contact-form-box textarea {
+        background-color: #fff !important;
+        border: 1px solid #dee2e6 !important;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+    }
+    #contactMessage { height: 80px; }
+    .contact-form-box h4 {
+        font-size: 1.2rem;
+        margin-bottom: 15px !important;
+        margin-top: 10px;
+    }
+}
+
+/* ============================================================
+   КНОПКИ-ФИЛЬТРЫ КАТАЛОГА
+   ============================================================ */
+.category-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.filter-btn {
+    padding: 7px 18px;
+    border-radius: 50px;
+    border: 1.5px solid #dee2e6;
+    background: #fff;
+    color: #495057;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+}
+
+.filter-btn:hover {
+    border-color: #0d6efd;
+    color: #0d6efd;
+}
+
+.filter-btn.active {
+    background: #0d6efd;
+    border-color: #0d6efd;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(13, 110, 253, 0.3);
+}
+
+@media (max-width: 576px) {
+    .filter-btn {
+        padding: 6px 14px;
+        font-size: 0.8rem;
+    }
+}

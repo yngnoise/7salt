@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Админка — ООО СОЛЬ</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #21262d;
+    --border: #30363d;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --blue: #2f81f7;
+    --blue-dim: rgba(47,129,247,0.15);
+    --green: #3fb950;
+    --red: #f85149;
+    --yellow: #d29922;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+    font-size: 13px;
+    min-height: 100vh;
+  }
+
+  /* ---- LOGIN ---- */
+  #login-screen {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 60% 40%, #1a2744 0%, var(--bg) 70%);
+  }
+  .login-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 40px;
+    width: 360px;
+    box-shadow: 0 16px 48px rgba(0,0,0,0.5);
+  }
+  .login-logo {
+    font-size: 28px; font-weight: 700; color: var(--text);
+    letter-spacing: -1px; margin-bottom: 6px;
+  }
+  .login-logo span { color: var(--blue); }
+  .login-sub { color: var(--text-muted); font-size: 12px; margin-bottom: 28px; font-family: sans-serif; }
+  .login-box label { display: block; color: var(--text-muted); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; font-family: sans-serif; }
+  .login-box input[type="password"] {
+    width: 100%; padding: 10px 14px;
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 6px; color: var(--text); font-size: 14px;
+    font-family: monospace; outline: none; margin-bottom: 16px;
+    transition: border-color .2s;
+  }
+  .login-box input:focus { border-color: var(--blue); }
+  .login-btn {
+    width: 100%; padding: 10px; background: var(--blue);
+    border: none; border-radius: 6px; color: #fff;
+    font-weight: 600; font-size: 14px; cursor: pointer;
+    font-family: sans-serif; transition: opacity .2s;
+  }
+  .login-btn:hover { opacity: .85; }
+  .login-error { color: var(--red); font-size: 12px; margin-top: 10px; font-family: sans-serif; display: none; }
+
+  /* ---- LAYOUT ---- */
+  #app { display: none; }
+  .topbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    height: 52px;
+    display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .topbar-brand { font-size: 15px; font-weight: 700; color: var(--text); letter-spacing: -.5px; }
+  .topbar-brand span { color: var(--blue); }
+  .topbar-actions { display: flex; gap: 10px; align-items: center; }
+  .topbar-stat { color: var(--text-muted); font-size: 12px; font-family: sans-serif; }
+  .topbar-stat b { color: var(--text); }
+
+  .main { padding: 24px; max-width: 1400px; margin: 0 auto; }
+
+  /* ---- TOOLBAR ---- */
+  .toolbar {
+    display: flex; gap: 12px; align-items: center;
+    margin-bottom: 20px; flex-wrap: wrap;
+  }
+  .search-box {
+    flex: 1; min-width: 200px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 6px; padding: 8px 12px 8px 36px;
+    color: var(--text); font-size: 13px; outline: none;
+    transition: border-color .2s; position: relative;
+    font-family: sans-serif;
+  }
+  .search-wrap { position: relative; flex: 1; min-width: 200px; }
+  .search-wrap i { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 12px; }
+  .search-box:focus { border-color: var(--blue); }
+
+  .cat-filter {
+    display: flex; gap: 6px; flex-wrap: wrap;
+  }
+  .cat-pill {
+    padding: 5px 12px; border-radius: 20px; border: 1px solid var(--border);
+    background: transparent; color: var(--text-muted); font-size: 12px;
+    cursor: pointer; transition: all .15s; font-family: sans-serif;
+  }
+  .cat-pill:hover { border-color: var(--blue); color: var(--blue); }
+  .cat-pill.active { background: var(--blue-dim); border-color: var(--blue); color: var(--blue); }
+
+  /* ---- BUTTONS ---- */
+  .btn-admin {
+    padding: 7px 14px; border-radius: 6px; border: 1px solid var(--border);
+    background: var(--surface2); color: var(--text); font-size: 12px;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    transition: all .15s; font-family: sans-serif; white-space: nowrap;
+  }
+  .btn-admin:hover { border-color: var(--text-muted); }
+  .btn-admin.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .btn-admin.primary:hover { opacity: .85; }
+  .btn-admin.danger { color: var(--red); border-color: var(--border); }
+  .btn-admin.danger:hover { background: rgba(248,81,73,.15); border-color: var(--red); }
+  .btn-admin.success { color: var(--green); }
+  .btn-admin.success:hover { background: rgba(63,185,80,.15); border-color: var(--green); }
+  .btn-admin:disabled { opacity: .4; cursor: not-allowed; }
+
+  /* ---- TABLE ---- */
+  .table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px; overflow: hidden;
+  }
+  .products-table { width: 100%; border-collapse: collapse; }
+  .products-table th {
+    background: var(--surface2); padding: 10px 12px;
+    text-align: left; font-size: 11px; text-transform: uppercase;
+    letter-spacing: .8px; color: var(--text-muted); border-bottom: 1px solid var(--border);
+    font-family: sans-serif; white-space: nowrap;
+  }
+  .products-table td {
+    padding: 10px 12px; border-bottom: 1px solid var(--border);
+    vertical-align: middle; font-family: sans-serif;
+  }
+  .products-table tr:last-child td { border-bottom: none; }
+  .products-table tr:hover td { background: rgba(255,255,255,.02); }
+
+  .td-img { width: 56px; }
+  .td-img img {
+    width: 48px; height: 48px; object-fit: contain;
+    border-radius: 6px; background: var(--surface2);
+    border: 1px solid var(--border); padding: 3px;
+    display: block;
+  }
+  .td-img .no-img {
+    width: 48px; height: 48px; border-radius: 6px;
+    background: var(--surface2); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text-muted); font-size: 16px;
+  }
+
+  .cat-badge {
+    display: inline-block; padding: 2px 8px; border-radius: 4px;
+    font-size: 11px; font-weight: 600; letter-spacing: .3px;
+    background: var(--blue-dim); color: var(--blue);
+  }
+  .cat-badge.reagent { background: rgba(210,153,34,.15); color: var(--yellow); }
+  .cat-badge.tech    { background: rgba(63,185,80,.12); color: var(--green); }
+  .cat-badge.food    { background: rgba(47,129,247,.15); color: var(--blue); }
+
+  .variant-tag {
+    display: inline-block; padding: 1px 7px; border-radius: 3px;
+    font-size: 11px; background: var(--surface2); color: var(--text-muted);
+    border: 1px solid var(--border); margin: 1px;
+  }
+
+  .price-cell { font-size: 14px; font-weight: 700; color: var(--text); white-space: nowrap; }
+  .weight-cell { color: var(--text-muted); font-size: 12px; }
+  .title-cell { font-weight: 600; color: var(--text); max-width: 200px; }
+  .desc-cell { color: var(--text-muted); font-size: 12px; max-width: 220px; line-height: 1.4; }
+
+  .actions-cell { white-space: nowrap; }
+
+  /* ---- MODAL ---- */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,.7);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 1000; padding: 20px; display: none;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-box {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; width: 100%; max-width: 560px;
+    max-height: 90vh; overflow-y: auto;
+    box-shadow: 0 24px 64px rgba(0,0,0,.6);
+  }
+  .modal-head {
+    padding: 20px 24px 16px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; background: var(--surface); z-index: 1;
+  }
+  .modal-head h2 { font-size: 15px; font-weight: 700; color: var(--text); font-family: sans-serif; }
+  .modal-close {
+    background: none; border: none; color: var(--text-muted);
+    font-size: 18px; cursor: pointer; padding: 4px 8px; border-radius: 4px;
+  }
+  .modal-close:hover { background: var(--surface2); color: var(--text); }
+  .modal-body { padding: 24px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  .form-row.full { grid-template-columns: 1fr; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group label { font-size: 11px; text-transform: uppercase; letter-spacing: .8px; color: var(--text-muted); font-family: sans-serif; }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 6px; padding: 9px 12px; color: var(--text);
+    font-size: 13px; outline: none; transition: border-color .2s;
+    font-family: sans-serif;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--blue); }
+  .form-group select option { background: var(--surface2); }
+  .form-group textarea { resize: vertical; min-height: 80px; }
+
+  /* Image upload area */
+  .img-upload-area {
+    border: 2px dashed var(--border); border-radius: 8px;
+    padding: 16px; text-align: center; cursor: pointer;
+    transition: all .2s; position: relative;
+  }
+  .img-upload-area:hover { border-color: var(--blue); background: var(--blue-dim); }
+  .img-upload-area input[type="file"] {
+    position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
+  }
+  .img-upload-area .upload-icon { font-size: 24px; color: var(--text-muted); margin-bottom: 6px; }
+  .img-upload-area .upload-text { color: var(--text-muted); font-size: 12px; font-family: sans-serif; }
+  .img-preview-wrap { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+  .img-preview-wrap img { width: 64px; height: 64px; object-fit: contain; border-radius: 6px; background: var(--surface2); border: 1px solid var(--border); padding: 4px; }
+  .img-name { font-size: 12px; color: var(--text-muted); font-family: sans-serif; }
+
+  .modal-foot {
+    padding: 16px 24px; border-top: 1px solid var(--border);
+    display: flex; justify-content: flex-end; gap: 10px;
+    position: sticky; bottom: 0; background: var(--surface);
+  }
+
+  /* ---- CONFIRM MODAL ---- */
+  .confirm-box {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 28px; width: 100%; max-width: 380px;
+    box-shadow: 0 24px 64px rgba(0,0,0,.6); text-align: center;
+  }
+  .confirm-icon { font-size: 32px; margin-bottom: 12px; }
+  .confirm-title { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 6px; font-family: sans-serif; }
+  .confirm-sub { color: var(--text-muted); font-size: 13px; margin-bottom: 20px; font-family: sans-serif; line-height: 1.5; }
+  .confirm-btns { display: flex; gap: 10px; justify-content: center; }
+
+  /* ---- TOAST ---- */
+  .toast-stack {
+    position: fixed; bottom: 20px; right: 20px; z-index: 9999;
+    display: flex; flex-direction: column; gap: 8px; pointer-events: none;
+  }
+  .toast-item {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 12px 16px;
+    display: flex; align-items: center; gap: 10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.4);
+    font-family: sans-serif; font-size: 13px; color: var(--text);
+    animation: slideIn .25s ease; min-width: 260px;
+  }
+  .toast-item.success { border-left: 3px solid var(--green); }
+  .toast-item.error   { border-left: 3px solid var(--red); }
+  .toast-item i { font-size: 15px; }
+  .toast-item.success i { color: var(--green); }
+  .toast-item.error i   { color: var(--red); }
+  @keyframes slideIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+
+  /* ---- LOADER ---- */
+  .page-loader {
+    display: flex; align-items: center; justify-content: center;
+    padding: 80px 0; flex-direction: column; gap: 12px;
+  }
+  .spinner { width: 28px; height: 28px; border: 2px solid var(--border); border-top-color: var(--blue); border-radius: 50%; animation: spin .7s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loader-text { color: var(--text-muted); font-size: 12px; font-family: sans-serif; }
+
+  /* ---- EMPTY ---- */
+  .empty-state { text-align: center; padding: 60px 20px; color: var(--text-muted); }
+  .empty-state i { font-size: 36px; margin-bottom: 12px; display: block; }
+  .empty-state p { font-family: sans-serif; font-size: 14px; }
+
+  /* ---- STATS ---- */
+  .stats-row { display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+  .stat-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 14px 18px; flex: 1; min-width: 130px;
+  }
+  .stat-card .label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: .8px; font-family: sans-serif; margin-bottom: 4px; }
+  .stat-card .value { font-size: 22px; font-weight: 700; color: var(--text); }
+  .stat-card .value span { font-size: 12px; color: var(--text-muted); font-weight: 400; }
+
+  @media (max-width: 768px) {
+    .form-row { grid-template-columns: 1fr; }
+    .main { padding: 12px; }
+    .topbar { padding: 0 12px; }
+  }
+
+  /* ---- TOGGLE (активен/скрыт) ---- */
+  .toggle-wrap {
+    display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+  }
+  .toggle {
+    position: relative; width: 36px; height: 20px; flex-shrink: 0;
+  }
+  .toggle input { opacity: 0; width: 0; height: 0; position: absolute; }
+  .toggle-track {
+    position: absolute; inset: 0;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 20px; transition: all .2s;
+  }
+  .toggle input:checked + .toggle-track {
+    background: var(--green); border-color: var(--green);
+  }
+  .toggle-thumb {
+    position: absolute; top: 3px; left: 3px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--text-muted); transition: all .2s;
+  }
+  .toggle input:checked ~ .toggle-thumb {
+    transform: translateX(16px); background: #fff;
+  }
+  .toggle-label { font-size: 12px; color: var(--text-muted); font-family: sans-serif; }
+  .toggle input:checked ~  .toggle-label { color: var(--green); }
+
+  .status-dot {
+    width: 7px; height: 7px; border-radius: 50%; display: inline-block; margin-right: 5px;
+  }
+  .status-dot.on  { background: var(--green); box-shadow: 0 0 4px var(--green); }
+  .status-dot.off { background: var(--text-muted); }
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="login-box">
+    <div class="login-logo">ООО <span>СОЛЬ</span></div>
+    <div class="login-sub">Панель управления каталогом</div>
+    <label>Пароль</label>
+    <input type="password" id="pwd-input" placeholder="••••••••" autocomplete="current-password">
+    <button class="login-btn" onclick="doLogin()">Войти</button>
+    <div class="login-error" id="login-error">Неверный пароль</div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <div class="topbar">
+    <div class="topbar-brand">ООО <span>СОЛЬ</span> / admin</div>
+    <div class="topbar-actions">
+      <span class="topbar-stat" id="top-stat">Загрузка...</span>
+      <button class="btn-admin" onclick="loadProducts()"><i class="fa fa-rotate-right"></i> Обновить</button>
+      <button class="btn-admin primary" onclick="openModal()"><i class="fa fa-plus"></i> Добавить товар</button>
+      <button class="btn-admin" onclick="doLogout()"><i class="fa fa-right-from-bracket"></i></button>
+    </div>
+  </div>
+
+  <div class="main">
+    <!-- Stats -->
+    <div class="stats-row" id="stats-row"></div>
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <div class="search-wrap">
+        <i class="fa fa-magnifying-glass"></i>
+        <input class="search-box" id="search-input" placeholder="Поиск по названию или описанию..." oninput="applyFilters()">
+      </div>
+      <div class="cat-filter" id="cat-filter"></div>
+    </div>
+
+    <!-- Table -->
+    <div class="table-wrap">
+      <div id="table-area"><div class="page-loader"><div class="spinner"></div><div class="loader-text">Загружаем товары...</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT / ADD MODAL -->
+<div class="modal-overlay" id="edit-modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2 id="modal-title">Добавить товар</h2>
+      <button class="modal-close" onclick="closeModal()"><i class="fa fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="f-row">
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Категория *</label>
+          <select id="f-category">
+            <option>Пищевая соль</option>
+            <option>Таблетированная</option>
+            <option>Для животноводства</option>
+            <option>Техническая</option>
+            <option>Реагенты</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Вариант (помол)</label>
+          <input type="text" id="f-variant" placeholder="Помол №1 или пусто">
+        </div>
+      </div>
+
+      <div class="form-row full">
+        <div class="form-group">
+          <label>Название товара *</label>
+          <input type="text" id="f-title" placeholder="Соль Экстра выварочная">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Фасовка *</label>
+          <input type="text" id="f-weight" placeholder="25 кг">
+        </div>
+        <div class="form-group">
+          <label>Цена (₽) *</label>
+          <input type="number" id="f-price" placeholder="350">
+        </div>
+      </div>
+
+      <div class="form-row full">
+        <div class="form-group">
+          <label>Описание</label>
+          <textarea id="f-description" placeholder="Пищевая выварочная соль «Экстра». Производитель: Россия."></textarea>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Фото товара</label>
+        <div class="img-upload-area" id="upload-area">
+          <input type="file" id="f-image-file" accept="image/*" onchange="handleImageSelect(this)">
+          <div class="upload-icon"><i class="fa fa-cloud-arrow-up"></i></div>
+          <div class="upload-text">Нажмите или перетащите файл сюда<br><small>JPG, PNG, WEBP · до 5 МБ</small></div>
+        </div>
+        <div class="img-preview-wrap" id="img-preview-wrap" style="display:none">
+          <img id="img-preview" src="" alt="preview">
+          <div>
+            <div class="img-name" id="img-name"></div>
+            <button class="btn-admin danger" style="margin-top:6px" onclick="clearImage()"><i class="fa fa-trash"></i> Удалить фото</button>
+          </div>
+        </div>
+        <div class="form-group" style="margin-top:8px">
+          <label>или укажите путь к файлу</label>
+          <input type="text" id="f-image-path" placeholder="img/products/1.jpg">
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-admin" onclick="closeModal()">Отмена</button>
+      <button class="btn-admin primary" id="save-btn" onclick="saveProduct()"><i class="fa fa-floppy-disk"></i> Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM MODAL -->
+<div class="modal-overlay" id="confirm-modal">
+  <div class="confirm-box">
+    <div class="confirm-icon">🗑️</div>
+    <div class="confirm-title">Удалить товар?</div>
+    <div class="confirm-sub" id="confirm-sub">Это действие нельзя отменить.</div>
+    <div class="confirm-btns">
+      <button class="btn-admin" onclick="closeConfirm()">Отмена</button>
+      <button class="btn-admin danger" id="confirm-ok-btn"><i class="fa fa-trash"></i> Удалить</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOASTS -->
+<div class="toast-stack" id="toast-stack"></div>
+
+<script>
+// ============================================================
+// КОНФИГ
+// ============================================================
+const GAS_URL   = 'https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec';
+const API_URL   = './admin_api.php'; // PHP бэкенд рядом на сервере
+
+// ============================================================
+// AUTH — пароль проверяется на сервере через PHP
+// ============================================================
+async function doLogin() {
+  const pwd = document.getElementById('pwd-input').value;
+  if (!pwd) return;
+
+  const btn = document.querySelector('.login-btn');
+  btn.disabled = true;
+  btn.textContent = 'Проверяем...';
+
+  try {
+    const res = await fetch(API_URL, {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'login', password: pwd }),
+    });
+    const data = await res.json();
+
+    if (data.ok) {
+      showApp();
+    } else {
+      const err = document.getElementById('login-error');
+      err.textContent = data.error || 'Неверный пароль';
+      err.style.display = 'block';
+      document.getElementById('pwd-input').value = '';
+    }
+  } catch (e) {
+    const err = document.getElementById('login-error');
+    err.textContent = 'Ошибка соединения с сервером';
+    err.style.display = 'block';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Войти';
+  }
+}
+
+async function doLogout() {
+  await fetch(API_URL, {
+    method: 'POST',
+    credentials: 'same-origin',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ action: 'logout' }),
+  }).catch(() => {});
+  location.reload();
+}
+
+function showApp() {
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  loadProducts();
+}
+
+document.getElementById('pwd-input').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+
+// Проверяем активную сессию при загрузке страницы
+(async () => {
+  try {
+    const res = await fetch(API_URL, {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'check' }),
+    });
+    const data = await res.json();
+    if (data.ok) showApp();
+  } catch (e) { /* нет сессии — показываем логин */ }
+})();
+
+// ============================================================
+// STATE
+// ============================================================
+let allProducts = [];
+let activeCategory = 'all';
+let editingRow = null;
+let imageBase64 = null;
+
+// ============================================================
+// LOAD PRODUCTS
+// ============================================================
+async function loadProducts() {
+  document.getElementById('table-area').innerHTML =
+    '<div class="page-loader"><div class="spinner"></div><div class="loader-text">Загружаем товары...</div></div>';
+
+  try {
+    const res  = await fetch(GAS_URL + '?admin=1&t=' + Date.now());
+    const data = await res.json();
+    allProducts = data;
+    renderStats();
+    renderCatFilter();
+    applyFilters();
+    const n = allProducts.length;
+    document.getElementById('top-stat').innerHTML = `<b>${n}</b> позиций`;
+    showToast('success', `Загружено ${n} товаров`);
+  } catch (e) {
+    document.getElementById('table-area').innerHTML =
+      '<div class="empty-state"><i class="fa fa-triangle-exclamation"></i><p>Не удалось загрузить данные.<br>Проверьте GAS-скрипт.</p></div>';
+    showToast('error', 'Ошибка загрузки данных');
+  }
+}
+
+// ============================================================
+// STATS
+// ============================================================
+function renderStats() {
+  const cats = {};
+  allProducts.forEach(p => { cats[p.category] = (cats[p.category] || 0) + 1; });
+  const html = [
+    `<div class="stat-card"><div class="label">Всего позиций</div><div class="value">${allProducts.length}</div></div>`,
+    `<div class="stat-card"><div class="label">Категорий</div><div class="value">${Object.keys(cats).length}</div></div>`,
+    ...Object.entries(cats).map(([c,n]) =>
+      `<div class="stat-card"><div class="label">${c}</div><div class="value">${n} <span>поз.</span></div></div>`
+    )
+  ].join('');
+  document.getElementById('stats-row').innerHTML = html;
+}
+
+// ============================================================
+// CATEGORY FILTER
+// ============================================================
+function renderCatFilter() {
+  const cats = [...new Set(allProducts.map(p => p.category))];
+  let html = `<button class="cat-pill ${activeCategory==='all'?'active':''}" onclick="setCat('all')">Все</button>`;
+  cats.forEach(c => {
+    html += `<button class="cat-pill ${activeCategory===c?'active':''}" onclick="setCat('${c}')">${c}</button>`;
+  });
+  document.getElementById('cat-filter').innerHTML = html;
+}
+function setCat(cat) {
+  activeCategory = cat;
+  renderCatFilter();
+  applyFilters();
+}
+
+// ============================================================
+// FILTER + RENDER TABLE
+// ============================================================
+function applyFilters() {
+  const q = (document.getElementById('search-input')?.value || '').toLowerCase();
+  let list = allProducts;
+  if (activeCategory !== 'all') list = list.filter(p => p.category === activeCategory);
+  if (q) list = list.filter(p =>
+    (p.title||'').toLowerCase().includes(q) ||
+    (p.description||'').toLowerCase().includes(q) ||
+    (p.weight||'').toLowerCase().includes(q)
+  );
+  renderTable(list);
+}
+
+function catClass(cat) {
+  if (cat === 'Реагенты') return 'reagent';
+  if (cat === 'Техническая') return 'tech';
+  return 'food';
+}
+
+function renderTable(list) {
+  if (!list.length) {
+    document.getElementById('table-area').innerHTML =
+      '<div class="empty-state"><i class="fa fa-box-open"></i><p>Товары не найдены</p></div>';
+    return;
+  }
+
+  let rows = list.map(p => {
+    const isActive = p.active === undefined || p.active === '' || String(p.active) !== '0';
+    const imgSrc = p.image ? p.image : null;
+    const imgHtml = imgSrc
+      ? `<img src="${escH(imgSrc)}" alt="" onerror="this.parentNode.innerHTML='<div class=no-img><i class=fa fa-image></i></div>'">`
+      : `<div class="no-img"><i class="fa fa-image"></i></div>`;
+
+    const variantHtml = p.variant
+      ? `<span class="variant-tag">${escH(p.variant)}</span>`
+      : '';
+
+    return `<tr>
+      <td class="td-img">${imgHtml}</td>
+      <td>
+        <div class="title-cell">${escH(p.title||'')}</div>
+        ${variantHtml}
+      </td>
+      <td><span class="cat-badge ${catClass(p.category)}">${escH(p.category||'')}</span></td>
+      <td class="weight-cell">${escH(p.weight||'')}</td>
+      <td class="price-cell">${Number(p.price||0).toLocaleString('ru-RU')} ₽</td>
+      <td class="desc-cell">${escH((p.description||'').substring(0,80))}${(p.description||'').length>80?'…':''}</td>
+      <td>
+        <label class="toggle-wrap" title="${isActive ? 'Скрыть товар' : 'Показать товар'}">
+          <span class="toggle">
+            <input type="checkbox" ${isActive ? 'checked' : ''} onchange="toggleActive(${p.row}, this.checked, '${escH(p.title||'')}')">
+            <span class="toggle-track"></span>
+            <span class="toggle-thumb"></span>
+          </span>
+          <span class="toggle-label">${isActive ? 'Активен' : 'Скрыт'}</span>
+        </label>
+      </td>
+      <td class="actions-cell">
+        <button class="btn-admin success" onclick='editProduct(${JSON.stringify(p)})'><i class="fa fa-pen"></i></button>
+        <button class="btn-admin danger"  onclick="confirmDelete(${p.row}, '${escH(p.title||'')}')"><i class="fa fa-trash"></i></button>
+      </td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('table-area').innerHTML = `
+    <table class="products-table">
+      <thead>
+        <tr>
+          <th>Фото</th>
+          <th>Название</th>
+          <th>Категория</th>
+          <th>Фасовка</th>
+          <th>Цена</th>
+          <th>Описание</th>
+          <th>Статус</th>
+          <th>Действия</th>
+        </tr>
+      </thead>
+      <tbody>${rows}</tbody>
+    </table>`;
+}
+
+// ============================================================
+// MODAL
+// ============================================================
+function openModal(product) {
+  editingRow = null;
+  imageBase64 = null;
+  document.getElementById('modal-title').textContent = product ? 'Редактировать товар' : 'Добавить товар';
+  document.getElementById('f-row').value        = product?.row || '';
+  document.getElementById('f-category').value  = product?.category || 'Пищевая соль';
+  document.getElementById('f-variant').value   = product?.variant || '';
+  document.getElementById('f-title').value     = product?.title || '';
+  document.getElementById('f-weight').value    = product?.weight || '';
+  document.getElementById('f-price').value     = product?.price || '';
+  document.getElementById('f-description').value = product?.description || '';
+  document.getElementById('f-image-path').value  = product?.image || '';
+
+  // Reset image preview
+  clearImage();
+  if (product?.image) {
+    document.getElementById('img-preview').src = product.image;
+    document.getElementById('img-name').textContent = product.image;
+    document.getElementById('img-preview-wrap').style.display = 'flex';
+  }
+
+  editingRow = product?.row || null;
+  document.getElementById('edit-modal').classList.add('open');
+}
+function closeModal() { document.getElementById('edit-modal').classList.remove('open'); }
+function editProduct(p) { openModal(p); }
+
+// ============================================================
+// IMAGE HANDLING
+// ============================================================
+function handleImageSelect(input) {
+  const file = input.files[0];
+  if (!file) return;
+  if (file.size > 5 * 1024 * 1024) { showToast('error', 'Файл слишком большой (> 5 МБ)'); return; }
+
+  const reader = new FileReader();
+  reader.onload = e => {
+    imageBase64 = e.target.result; // data:image/jpeg;base64,...
+    document.getElementById('img-preview').src = imageBase64;
+    document.getElementById('img-name').textContent = file.name;
+    document.getElementById('img-preview-wrap').style.display = 'flex';
+    document.getElementById('f-image-path').value = 'img/products/' + file.name;
+  };
+  reader.readAsDataURL(file);
+}
+function clearImage() {
+  imageBase64 = null;
+  document.getElementById('img-preview-wrap').style.display = 'none';
+  document.getElementById('img-preview').src = '';
+  document.getElementById('img-name').textContent = '';
+  document.getElementById('f-image-file').value = '';
+}
+
+// ============================================================
+// SAVE
+// ============================================================
+async function saveProduct() {
+  const title  = document.getElementById('f-title').value.trim();
+  const price  = document.getElementById('f-price').value.trim();
+  const weight = document.getElementById('f-weight').value.trim();
+
+  if (!title || !price || !weight) {
+    showToast('error', 'Заполните обязательные поля: Название, Цена, Фасовка');
+    return;
+  }
+
+  const btn = document.getElementById('save-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Сохранение...';
+
+  try {
+    // Шаг 1: если есть новое фото — загружаем на сервер через PHP
+    let imagePath = document.getElementById('f-image-path').value.trim();
+
+    if (imageBase64) {
+      const filename = document.getElementById('img-name').textContent || ('product_' + Date.now() + '.jpg');
+      const uploadRes = await fetch(API_URL, {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action:   'upload',
+          base64:   imageBase64,
+          filename: filename,
+        }),
+      });
+      const uploadData = await uploadRes.json();
+      if (!uploadData.ok) throw new Error(uploadData.error || 'Ошибка загрузки фото');
+      imagePath = uploadData.path; // /img/products/filename.jpg
+      showToast('success', 'Фото загружено на сервер');
+    }
+
+    // Шаг 2: сохраняем данные товара в Google Sheets через GAS
+    const payload = {
+      type:        editingRow ? 'updateProduct' : 'addProduct',
+      row:         editingRow || null,
+      category:    document.getElementById('f-category').value,
+      variant:     document.getElementById('f-variant').value.trim(),
+      title,
+      weight,
+      price:       Number(price),
+      description: document.getElementById('f-description').value.trim(),
+      image:       imagePath,
+    };
+
+    await fetch(GAS_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      body: JSON.stringify(payload),
+    });
+
+    showToast('success', editingRow ? 'Товар обновлён' : 'Товар добавлен');
+    closeModal();
+    setTimeout(loadProducts, 1500);
+  } catch (e) {
+    showToast('error', e.message || 'Ошибка сохранения');
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fa fa-floppy-disk"></i> Сохранить';
+  }
+}
+
+// ============================================================
+// DELETE
+// ============================================================
+function confirmDelete(row, title) {
+  document.getElementById('confirm-sub').textContent = `Удалить «${title}»? Это действие нельзя отменить.`;
+  document.getElementById('confirm-modal').classList.add('open');
+  document.getElementById('confirm-ok-btn').onclick = () => deleteProduct(row);
+}
+function closeConfirm() { document.getElementById('confirm-modal').classList.remove('open'); }
+
+async function deleteProduct(row) {
+  closeConfirm();
+  try {
+    await fetch(GAS_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      body: JSON.stringify({ type: 'deleteProduct', row })
+    });
+    showToast('success', 'Товар удалён');
+    setTimeout(loadProducts, 1500);
+  } catch (e) {
+    showToast('error', 'Ошибка удаления');
+  }
+}
+
+// ============================================================
+// TOGGLE ACTIVE
+// ============================================================
+async function toggleActive(row, active, title) {
+  // Обновляем лейбл рядом с тоглом сразу (оптимистичный UI)
+  try {
+    await fetch(GAS_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      body: JSON.stringify({ type: 'toggleActive', row, active }),
+    });
+    showToast('success', active
+      ? `«${title}» — показан на сайте`
+      : `«${title}» — скрыт с сайта`
+    );
+    // Перезагружаем через 1.5с чтобы GAS успел записать
+    setTimeout(loadProducts, 1500);
+  } catch (e) {
+    showToast('error', 'Ошибка изменения статуса');
+    // Откатываем чекбокс если ошибка
+    loadProducts();
+  }
+}
+
+// ============================================================
+// TOAST
+// ============================================================
+function showToast(type, msg) {
+  const stack = document.getElementById('toast-stack');
+  const icon = type === 'success' ? 'fa-circle-check' : 'fa-circle-exclamation';
+  const el = document.createElement('div');
+  el.className = `toast-item ${type}`;
+  el.innerHTML = `<i class="fa ${icon}"></i>${msg}`;
+  stack.appendChild(el);
+  setTimeout(() => el.remove(), 3500);
+}
+
+// ============================================================
+// HELPERS
+// ============================================================
+function escH(str) {
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// Close modals on overlay click
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', e => {
+    if (e.target === overlay) {
+      overlay.classList.remove('open');
+    }
+  });
+});
+</script>
+</body>
+</html>

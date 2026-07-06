@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /admin  
+Allow: /
+Host: https://https://www.7salt.ru
+Sitemap: https://https://www.7salt.ru/sitemap.xml

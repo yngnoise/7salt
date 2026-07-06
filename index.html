@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ООО СОЛЬ | Оптовые поставки</title>
+
+    <meta name="description"
+        content="Оптовые поставки технической соли (галит), пескосоли и реагентов от 1 тонны. Склад в Коврове. Доставка по Москве и области. Цены от производителя. Работаем с НДС.">
+    <meta name="keywords"
+        content="техническая соль, соль галит, пескосоль, реагенты противогололедные, соль оптом москва, купить соль в мешках">
+
+    <meta property="og:title" content="Техническая соль оптом | ООО «СОЛЬ»">
+    <meta property="og:description"
+        content="Прямые поставки соли и реагентов. Склад, отгрузка от 1 тонны. Скачайте прайс!">
+    <meta property="og:image" content="https://www.7salt.ru/img/preview-image.jpg">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.7salt.ru/">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/736/736923.png">
+
+    <style>
+        /* Небольшие кастомные стили для строгости */
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .card-img-top {
+            object-fit: contain;
+            height: 200px;
+            padding: 10px;
+        }
+
+        .cart-badge {
+            font-size: 0.75rem;
+            position: absolute;
+            top: -5px;
+            right: -5px;
+        }
+    </style>
+
+    <!-- Yandex.Metrika counter -->
+    <script type="text/javascript">
+        (function (m, e, t, r, i, k, a) {
+            m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments) };
+            m[i].l = 1 * new Date();
+            for (var j = 0; j < document.scripts.length; j++) { if (document.scripts[j].src === r) { return; } }
+            k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(k, a)
+        })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js', 'ym');
+
+        ym(55639936, 'init', { webvisor: true, clickmap: true, referrer: document.referrer, url: location.href, accurateTrackBounce: true, trackLinks: true });
+    </script>
+    <noscript>
+        <div><img src="https://mc.yandex.ru/watch/55639936" style="position:absolute; left:-9999px;" alt="" /></div>
+    </noscript>
+    <!-- /Yandex.Metrika counter -->
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top navbar-glass">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="#">
+                <i class="fa-solid fa-cubes-stacked"></i> ООО СОЛЬ
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-end" id="navbarContent">
+                <ul class="navbar-nav align-items-center">
+                    <li class="nav-item me-3 d-none d-md-block">
+                        <a class="nav-link text-dark" href="#products-container">Каталог</a>
+                    </li>
+                    <li class="nav-item me-3 d-none d-md-block">
+                        <a class="nav-link text-dark" href="#about">О компании</a>
+                    </li>
+                    <li class="nav-item me-4 d-none d-md-block">
+                        <a class="nav-link text-dark" href="#contacts">Контакты</a>
+                    </li>
+                    <li class="nav-item me-4">
+                        <a href="tel:+74959781754" class="nav-link fw-bold text-dark">
+                            <i class="fa-solid fa-phone me-1 text-secondary"></i> +7 (495) 978-17-54
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <button class="btn btn-primary position-relative" data-bs-toggle="modal"
+                            data-bs-target="#cartModal">
+                            <i class="fa-solid fa-shopping-cart"></i> Заказ
+                            <span
+                                class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                                id="cart-count">
+                                0
+                            </span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-atmospheric position-relative overflow-hidden">
+
+        <div class="salt-particles">
+            <div class="salt-flake"></div>
+            <div class="salt-flake"></div>
+            <div class="salt-flake"></div>
+            <div class="salt-flake"></div>
+            <div class="salt-flake"></div>
+            <div class="salt-flake"></div>
+            <div class="salt-flake"></div>
+            <div class="salt-flake"></div>
+            <div class="salt-flake"></div>
+            <div class="salt-flake"></div>
+        </div>
+
+        <div class="crystal-shape shape-1"></div>
+        <div class="crystal-shape shape-2"></div>
+
+        <div class="container position-relative z-2 h-100 d-flex flex-column justify-content-center">
+            <div class="row justify-content-center text-center">
+                <div class="col-lg-10 col-xl-8">
+
+                    <h1 class="display-3 fw-bold text-white mb-4 hero-title">
+                        ТЕХНИЧЕСКАЯ И ПИЩЕВАЯ СОЛЬ
+                        <br>ОПТОМ И В РОЗНИЦУ
+                    </h1>
+
+                    <p class="lead text-white-50 mb-5 hero-lead fw-light">
+                        Прямые поставки пищевой, таблетированной, технической соли и реагентов от производителя.
+                        <br class="d-none d-md-block">
+                        <span class="text-white fw-normal">Без примесей. Без посредников. Точно в срок.</span>
+                    </p>
+
+                    <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center align-items-center">
+
+                        <button class="btn-glow"
+                            onclick="document.getElementById('products-container').scrollIntoView({behavior: 'smooth'})">
+                            <span>Перейти к ценам</span>
+                            <i class="bi bi-arrow-right ms-2"></i>
+                        </button>
+
+                        <button class="btn-glass"
+                            onclick="document.getElementById('contacts').scrollIntoView({behavior: 'smooth'})">
+                            <i class="bi bi-whatsapp me-2"></i>
+                            +7 (495) 978-17-54
+                        </button>
+                    </div>
+
+                    <p class="text-white-50 mt-5 text-white fw-normal">
+                        Доставка осуществляется от одной тонны в рабочие дни с 09:00 до 18:00. 
+                        <br class=" d-md-block">
+                        Стоимость рассчитывается индивидуально исходя из удаленности объекта и типа груза.
+                        <br class=" d-md-block">
+                        Цены на сайте указаны на условиях самовывоза.
+                    </p>
+
+                    <div class="row mt-5 pt-4 justify-content-center g-4 opacity-75">
+                        <div class="col-auto px-4 border-end border-white border-opacity-25">
+                            <div class="fw-bold text-white fs-5">1000+</div>
+                            <div class="text-white-50 small text-uppercase">Тонн отгружено</div>
+                        </div>
+                        <!-- <div class="col-auto px-4 border-end border-white border-opacity-25">
+                            <div class="fw-bold text-white fs-5">24/7</div>
+                            <div class="text-white-50 small text-uppercase">Работа склада</div>
+                        </div> -->
+                        <div class="col-auto px-4">
+                            <div class="fw-bold text-white fs-5">ГОСТ</div>
+                            <div class="text-white-50 small text-uppercase">Гарантия</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <a href="#product-wrapper" class="scroll-down-btn">
+            <i class="bi bi-chevron-down"></i>
+        </a>
+
+    </header>
+
+    <div class="container mb-5 py-4" id="product-wrapper">
+        <div class="section-header-tech">
+            <div class="d-flex align-items-center text-primary">
+                <i class="fa-solid fa-layer-group fs-3 me-3"></i>
+            </div>
+
+            <div>
+                <h2 class="h2 text-uppercase">Каталог продукции</h2>
+                <small class="text-muted">Обновлено: сегодня</small>
+            </div>
+
+            <div class="header-line"></div>
+
+            <a href="https://docs.google.com/spreadsheets/d/1vuOIscQf6jEA09hxew1tZpb15QoglWGEBwFfIjE1qxE/export?format=pdf&gid=450160685&size=A4&portrait=true&fitw=true&gridlines=false"
+                target="_blank" class="btn btn-outline-secondary btn-sm rounded-pill px-3 text-decoration-none"
+                onclick="try { ym(55639936, 'reachGoal', 'download_price'); } catch(e) {}; return true;">
+                <i class="fa-solid fa-file-pdf me-1"></i> Скачать прайс
+            </a>
+        </div>
+
+        <div id="loader" class="text-center py-5">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Загрузка...</span>
+            </div>
+            <p class="mt-2 text-muted">Загружаем актуальные цены...</p>
+        </div>
+
+        <div class="row g-4" id="products-container">
+        </div>
+    </div>
+
+    <div class="container my-5">
+        <hr>
+    </div>
+
+    <section id="about" class="py-4 mb-5">
+        <div class="container">
+            <!-- <div class="text-center mb-5">
+                <h2 class="fw-bold">О компании ООО «СОЛЬ»</h2>
+                <p class="text-muted w-75 mx-auto">
+                    Крупнейший поставщик технической и пищевой соли в ЦФО. Мы работаем, чтобы ваш бизнес не останавливался.
+                </p>
+            </div> -->
+
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="h-100 d-flex flex-column justify-content-center pe-lg-4">
+
+                        <p class="fs-4 lh-sm text-dark mb-2">
+                            <span class="fw-bold text-primary">ООО «СОЛЬ»</span> — ваш стратегический партнер на рынке
+                            минеральных солей и реагентов.
+                        </p>
+
+                        <div class="quote-box">
+                            <p class="fst-italic mb-0">
+                                «Наша цель — не просто продать соль, а обеспечить бесперебойную работу вашего бизнеса
+                                благодаря идеальной логистике и качеству ГОСТ.»
+                            </p>
+                        </div>
+
+                        <h5 class="fw-bold mb-3">Почему выбирают нас:</h5>
+
+                        <ul class="list-unstyled check-list">
+                            <li>Гибкая ценовая политика и скидки от объема</li>
+                            <li>Профессиональный анализ рынка и честные цены</li>
+                            <li>Ориентация на долгосрочные контракты</li>
+                        </ul>
+
+                        <div class="mt-4 pt-3 border-top">
+                            <p class="text-dark mb-0 fw-medium">
+                                Мы зарекомендовали себя как надежный и стабильный поставщик, которому доверяют десятки
+                                крупных предприятий ЦФО.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="card feature-card h-100 border-0 shadow-sm p-4">
+                                <div class="icon-square">
+                                    <i class="fa-solid fa-truck-fast"></i>
+                                </div>
+                                <h6 class="fw-bold">Логистика</h6>
+                                <p class="small text-muted mb-0">Совершенствуем сервис доставки от производства до
+                                    вашего склада.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card feature-card h-100 border-0 shadow-sm p-4">
+                                <div class="icon-square">
+                                    <i class="fa-solid fa-medal"></i>
+                                </div>
+                                <h6 class="fw-bold">Качество</h6>
+                                <p class="small text-muted mb-0">Только сертифицированная продукция (ГОСТ) от
+                                    проверенных производителей.</p>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="card feature-card h-100 border-0 shadow-sm p-4">
+                                <div class="icon-square">
+                                    <i class="fa-solid fa-handshake"></i>
+                                </div>
+                                <h6 class="fw-bold">Партнерство</h6>
+                                <p class="small text-muted mb-0">Выполнение заказов точно в сроки. Гибкая ценовая
+                                    политика для постоянных клиентов.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacts" class="py-5 bg-light">
+        <div class="container">
+            <div class="contact-wrapper row g-0">
+
+                <div class="col-lg-5 contact-info-box d-flex flex-column justify-content-between">
+                    <div>
+                        <h3 class="fw-bold mb-4">Контакты</h3>
+                        <p class="mb-5 opacity-75">Свяжитесь с нами любым удобным способом. Мы всегда рады ответить на
+                            ваши вопросы.</p>
+
+                        <div class="vstack gap-4">
+                            <div class="d-flex">
+                                <i class="fa-solid fa-location-dot mt-1 me-3 fs-5"></i>
+                                <div>
+                                    <span class="d-block fw-bold">Офис</span>
+                                    <small>Московская обл. Богородский г.о., пгт. имени Воровского, ул.Воровского д.10
+                                        стр.2 кабинет 35</small>
+                                </div>
+                            </div>
+
+                            <div class="d-flex">
+                                <i class="fa-solid fa-phone mt-1 me-3 fs-5"></i>
+                                <div>
+                                    <span class="d-block fw-bold">Телефоны</span>
+                                    <div class="d-flex flex-column gap-1 mt-1">
+                                        <a href="tel:+74959781754">+7 (495) 978-17-54</a>
+                                        <a href="tel:+74957780376">+7 (495) 778-03-76</a>
+                                        <a href="tel:+74991308356">+7 (499) 130-83-56</a>
+                                        <a href="tel:+79031308356">+7 (903) 130-83-56</a>
+                                        <a href="tel:+79031364584">+7 (903) 136-45-84</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex">
+                                <i class="fa-solid fa-envelope mt-1 me-3 fs-5"></i>
+                                <div>
+                                    <span class="d-block fw-bold">Email</span>
+                                    <a href="mailto:salt02@yandex.ru"><span class="__cf_email__"
+                                            data-cfemail="ff8c9e938bcfcdbf869e919b9a87d18d8a">salt02@yandex.ru</span></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-1 mt-lg-5 pt-4 border-top border-white border-opacity-25">
+                        <small class="opacity-75">График работы: <br> Пн-Чт 9:00 - 18:00 <br> Пт 09:00 - 17:00 <br> Сб
+                            08:00 - 14:00</small>
+                    </div>
+                </div>
+
+                <div class="col-lg-7 contact-form-box">
+                    <h4 class="mb-4 text-dark fw-bold">Напишите нам</h4>
+
+                    <form id="contact-form">
+                        <input type="hidden" id="contactType" value="feedback">
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="contactName" class="form-label text-secondary small">Ваше имя</label>
+                                <input type="text" id="contactName" class="form-control bg-light border-0 py-2"
+                                    placeholder="Иван Петров" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="contactPhone" class="form-label text-secondary small">Ваш телефон</label>
+                                <input type="tel" id="contactPhone" class="form-control bg-light border-0 py-2"
+                                    placeholder="+7 (999) 000-00-00" required>
+                            </div>
+                            <div class="col-12">
+                                <label for="contactEmail" class="form-label text-secondary small">Электронная
+                                    почта</label>
+                                <input type="email" id="contactEmail" class="form-control bg-light border-0 py-2"
+                                    placeholder="mail@example.com">
+                            </div>
+                            <div class="col-12">
+                                <label for="contactMessage" class="form-label text-secondary small">Сообщение</label>
+                                <textarea id="contactMessage" class="form-control bg-light border-0 py-2" rows="4"
+                                    placeholder="Интересует оптовая закупка соли..." required></textarea>
+                            </div>
+
+                            <div class="col-12 d-none" id="formSuccessMessage">
+                                <div class="alert alert-success py-2 small">
+                                    <i class="bi bi-check-circle-fill me-1"></i> Сообщение отправлено! Менеджер свяжется
+                                    с вами.
+                                </div>
+                            </div>
+
+                            <div class="col-12 mt-2">
+                                <button type="submit" id="contactSubmitBtn"
+                                    class="btn btn-primary px-5 py-2 w-100 w-md-auto">
+                                    Отправить сообщение
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-light" id="warehouse">
+        <div class="container">
+            <div class="row g-4 align-items-center">
+
+                <div class="col-lg-5">
+                    <h2 class="mb-4 text-uppercase fw-bold text-primary">Склад отгрузки</h2>
+
+                    <div class="d-flex mb-4">
+                        <div class="me-3 text-primary"><i class="bi bi-geo-alt-fill fs-4"></i></div>
+                        <div>
+                            <h6 class="fw-bold mb-1">Адрес склада:</h6>
+                            <p class="mb-1">Московская обл. Богородский г.о., пгт. имени Воровского , ул.Воровского
+                                стр.12</p>
+                            <!-- <p class="text-muted small border-start border-3 border-primary ps-2">
+                                Заезд со стороны ул. Рубикон.
+                                Синие ворота "Инструментальный завод".
+                            </p> -->
+                        </div>
+                    </div>
+
+                    <div class="d-flex mb-4">
+                        <div class="me-3 text-primary"><i class="bi bi-clock-fill fs-4"></i></div>
+                        <div>
+                            <h6 class="fw-bold mb-1">Время отгрузки:</h6>
+
+                            <p class="mb-0">Понедельник-Четверг: 09:00 — 18:00</p>
+                            <p class="mb-0">Пятница: 09:00 — 17:00</p>
+                            <p class="mb-0">Суббота: 08:00 — 14:00</p>
+                            <p class="text-muted small fst-italic">Воскресенье — выходной</p>
+                        </div>
+                    </div>
+
+                    <div class="d-grid">
+                        <a href="https://yandex.ru/maps/?rtext=~55.725017, 38.345109&rtt=auto" target="_blank"
+                            class="btn btn-outline-dark">
+                            <i class="bi bi-cursor-fill me-2"></i>Построить маршрут в Яндекс.Навигаторе
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="map-container map-grayscale">
+                        <iframe
+                            src="https://yandex.ru/map-widget/v1/?um=constructor%3A3623d0c92b3ffb376e53df8783aa638781c3b9ff2a36ddde299d314c2d0d0994&amp;source=constructor"
+                            frameborder="0" title="Карта склада" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="border-top mt-auto pt-5 pb-3 bg-white">
+        <div class="container">
+            <div class="row gy-4 justify-content-between">
+
+                <div class="col-md-4">
+                    <h5 class="fw-bold text-uppercase text-primary mb-2">ООО «СОЛЬ»</h5>
+                    <p class="text-muted small">
+                        Надежный поставщик технической соли<br> и реагентов для вашего бизнеса.
+                    </p>
+                </div>
+
+                <div class="col-md-4">
+                    <h6 class="fw-bold text-dark">Реквизиты</h6>
+                    <ul class="list-unstyled text-muted small mb-0" style="line-height: 1.6;">
+                        <li>ИНН: 9715274479</li>
+                        <li>ОГРН: 1167746888540</li>
+                        <li>Юр. адрес: 127566, г.Москва ,Юрловский проезд, д.14, корп.2, кв.233</li>
+                    </ul>
+                </div>
+
+                <div class="col-md-3 text-md-end">
+                    <a href="tel:+74959781754" class="d-block fs-4 fw-bold text-dark text-decoration-none mb-1">
+                        +7 (495) 978-17-54
+                    </a>
+                    <a href="mailto:salt02@yandex.ru" class="text-primary text-decoration-none">
+                        <span class="__cf_email__"
+                            data-cfemail="780b19140c484a380119161c1d00560a0d">salt02@yandex.ru</span>
+                    </a>
+                </div>
+            </div>
+
+            <hr class="my-4 text-muted">
+
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <span class="small text-muted">&copy; <span id="footer-year"></span> ООО «СОЛЬ». Все права
+                        защищены.</span>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <a href="#" class="small text-muted text-decoration-none me-3">Договор оферты</a>
+                    <a href="#" class="small text-muted text-decoration-none">Политика конфиденциальности</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal fade" id="cartModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Ваш заказ</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="cart-items" class="mb-3">Пусто</div>
+
+                    <form id="order-form" class="needs-validation" novalidate>
+                        <div class="mb-3">
+                            <label for="clientName" class="form-label">Ваше имя / Название компании</label>
+                            <input type="text" class="form-control" id="clientName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="clientPhone" class="form-label">Телефон для связи</label>
+                            <input type="tel" class="form-control" id="clientPhone" placeholder="+7 (___) ___-__-__"
+                                required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer justify-content-between">
+                    <div class="fw-bold">Итого: <span id="cart-total">0</span> ₽</div>
+
+                    <button type="button" class="btn btn-success" id="send-order-btn" disabled>
+                        Оформить заявку
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header bg-success text-white">
+                <i class="fa-solid fa-check-circle me-2"></i>
+                <strong class="me-auto">ООО «СОЛЬ»</strong>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+            </div>
+            <div class="toast-body" id="toastMessage">
+                Ваша заявка успешно отправлена!
+            </div>
+        </div>
+    </div>
+    <script>document.getElementById('footer-year').textContent = new Date().getFullYear();</script>
+    <script src="https://unpkg.com/imask"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
